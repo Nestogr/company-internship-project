@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import FormField from '@/components/FormField.vue';
 
 defineProps<{
@@ -14,7 +15,7 @@ const fieldClasses =
 </script>
 
 <template>
-    <FormField id="name" label="Nombre completo*" :error="errors.name">
+    <FormField id="name" :label="t('form.name')" :error="errors.name">
         <input
             id="name"
             v-model="name"
@@ -25,7 +26,7 @@ const fieldClasses =
             required
         />
     </FormField>
-    <FormField id="email" label="Correo electrónico*" :error="errors.email">
+    <FormField id="email" :label="t('form.email')" :error="errors.email">
         <input
             id="email"
             v-model="email"
@@ -35,7 +36,7 @@ const fieldClasses =
             required
         />
     </FormField>
-    <FormField id="message" label="Mensaje*" :error="errors.message">
+    <FormField id="message" :label="t('form.message')" :error="errors.message">
         <textarea
             id="message"
             v-model="message"

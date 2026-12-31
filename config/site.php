@@ -5,6 +5,11 @@ return [
     'contact_email' => env('SITE_CONTACT_EMAIL', 'hello@example.com'),
     'careers_email' => env('MAIL_CAREERS_ADDRESS', 'careers@example.com'),
 
+    // The emails go to the company, whatever language the visitor chose.
+    'mail_locale' => 'es',
+
+    'locales' => ['es', 'en'],
+
     'home_service_order' => [
         'social-media',
         'graphic-design',
@@ -34,10 +39,10 @@ return [
     ],
 
     'vacancies' => [
-        ['title' => 'Desarrollo web', 'description' => 'Si te gusta programar y quieres participar en proyectos tanto en el backend como en el frontend, envíanos tu currículum.', 'service' => 'software-development'],
-        ['title' => 'Diseño de interfaces', 'description' => 'Si disfrutas convirtiendo ideas en interfaces claras y fáciles de usar, queremos ver tu portfolio.', 'service' => 'graphic-design'],
-        ['title' => 'Gestión de comunidades', 'description' => 'Si sabes conversar con el público y planificar contenidos para redes sociales, cuéntanos tu experiencia.', 'service' => 'social-media'],
-        ['title' => 'Edición de vídeo', 'description' => 'Si montas, animas y cuidas el ritmo de cada pieza, envíanos una muestra de tu trabajo.', 'service' => 'audiovisual-production'],
+        ['title' => 'vacancies.web.title', 'description' => 'vacancies.web.description', 'service' => 'software-development'],
+        ['title' => 'vacancies.interfaces.title', 'description' => 'vacancies.interfaces.description', 'service' => 'graphic-design'],
+        ['title' => 'vacancies.community.title', 'description' => 'vacancies.community.description', 'service' => 'social-media'],
+        ['title' => 'vacancies.video.title', 'description' => 'vacancies.video.description', 'service' => 'audiovisual-production'],
     ],
 
 ];

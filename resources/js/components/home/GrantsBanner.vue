@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import {
     AdjustmentsHorizontalIcon,
     BanknotesIcon,
@@ -12,18 +13,18 @@ import { grants } from '@/routes';
 const slides = [
     {
         icon: BanknotesIcon,
-        title: 'Lorem Ipsum',
-        body: 'Solicita la ayuda para tu proyecto con nosotros',
+        title: t('grants.name'),
+        body: t('grants.slides.apply'),
     },
     {
         icon: DocumentCheckIcon,
-        title: 'Sin papeleo',
-        body: 'Preparamos la solicitud y la justificación contigo',
+        title: t('grants.slides.paperwork_title'),
+        body: t('grants.slides.paperwork'),
     },
     {
         icon: AdjustmentsHorizontalIcon,
-        title: 'A tu medida',
-        body: 'Revisamos qué convocatorias encajan con tu negocio',
+        title: t('grants.slides.tailored_title'),
+        body: t('grants.slides.tailored'),
     },
 ];
 

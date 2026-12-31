@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { Head, Link } from '@inertiajs/vue3';
 import { careers } from '@/routes';
 import type { TeamMember } from '@/types';
@@ -7,13 +8,12 @@ defineProps<{ team: TeamMember[] }>();
 </script>
 
 <template>
-    <Head title="Quiénes somos" />
+    <Head :title="t('nav.about')" />
 
     <header class="container mx-auto mt-14 mb-24 p-6">
-        <h1 class="mb-5 page-title md:mt-6">Quiénes somos</h1>
+        <h1 class="mb-5 page-title md:mt-6">{{ t('nav.about') }}</h1>
         <p class="font-bold lg:pr-10 lg:text-title-lg">
-            Somos un equipo multidisciplinar y especializado, capaz de asumir
-            proyectos con distintos niveles de complejidad técnica.
+            {{ t('about.intro') }}
         </p>
     </header>
 
@@ -28,7 +28,7 @@ defineProps<{ team: TeamMember[] }>();
             >
                 <img
                     :src="`/images/team/${member.slug}.svg`"
-                    :alt="`Retrato de ${member.name}`"
+                    :alt="t('about.portrait', { name: member.name })"
                     class="aspect-14/15 w-full rounded-3xl object-cover"
                 />
                 <div
@@ -44,13 +44,13 @@ defineProps<{ team: TeamMember[] }>();
                 <h2
                     class="mb-2 text-headline-md font-bold lg:max-xl:text-title-lg"
                 >
-                    ¿Quieres trabajar con nosotros?
+                    {{ t('about.join') }}
                 </h2>
                 <p class="xl:text-title-lg">
-                    Comprueba si tenemos vacantes libres
+                    {{ t('about.vacancies') }}
                 </p>
                 <Link :href="careers()" class="mt-6 btn-outline">
-                    Trabaja con nosotros
+                    {{ t('nav.careers') }}
                 </Link>
             </li>
         </ul>

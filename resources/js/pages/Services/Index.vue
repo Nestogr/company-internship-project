@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { Head } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import ServiceCards from '@/components/ServiceCards.vue';
@@ -22,13 +23,12 @@ const cards = computed(() =>
 </script>
 
 <template>
-    <Head title="Servicios" />
+    <Head :title="t('nav.services')" />
 
     <header class="container mx-auto mt-14 mb-24 p-6">
-        <h1 class="mb-5 page-title">Servicios</h1>
+        <h1 class="mb-5 page-title">{{ t('nav.services') }}</h1>
         <p class="font-bold lg:text-title-lg">
-            Reunimos en un mismo equipo desarrollo de software a medida,
-            contenidos digitales, diseño gráfico y comunicación.
+            {{ t('services.intro') }}
         </p>
     </header>
     <ServiceCards :cards="cards" />

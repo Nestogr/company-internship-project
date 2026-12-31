@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import CollapsePanel from '@/components/CollapsePanel.vue';
 import GradientHeader from '@/components/GradientHeader.vue';
 import ServiceIcon from '@/components/ServiceIcon.vue';
@@ -18,12 +19,9 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Trabaja con nosotros" />
+    <Head :title="t('nav.careers')" />
 
-    <GradientHeader
-        title="Disponibilidad de vacantes"
-        intro="Buscamos personas curiosas, que disfruten aprendiendo y que cuiden su trabajo tanto como a sus compañeros."
-    />
+    <GradientHeader :title="t('careers.title')" :intro="t('careers.intro')" />
 
     <section
         class="mx-auto max-w-3xl px-6 text-center text-white"
@@ -33,9 +31,11 @@ defineOptions({
             <Transition name="rise" mode="out-in">
                 <div v-if="selected" :key="selected.title" class="py-10">
                     <h2 class="mb-3 section-title">
-                        {{ selected.title }}
+                        {{ t(selected.title) }}
                     </h2>
-                    <p class="lg:text-title-lg">{{ selected.description }}</p>
+                    <p class="lg:text-title-lg">
+                        {{ t(selected.description) }}
+                    </p>
                 </div>
             </Transition>
         </CollapsePanel>
@@ -58,7 +58,7 @@ defineOptions({
             >
                 <ServiceIcon class="size-10" :service="vacancy.service" />
                 <span class="self-center text-white">
-                    {{ vacancy.title }}
+                    {{ t(vacancy.title) }}
                 </span>
             </button>
         </li>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 defineProps<{ count: number; current: number }>();
 
 const emit = defineEmits<{ select: [index: number] }>();
@@ -12,7 +13,7 @@ const emit = defineEmits<{ select: [index: number] }>();
             type="button"
             class="size-5 rounded-full"
             :class="position - 1 === current ? 'bg-black' : 'bg-gray-500'"
-            :aria-label="`Ir al elemento ${position}`"
+            :aria-label="t('carousel.go_to', { position })"
             :aria-current="position - 1 === current"
             @click="emit('select', position - 1)"
         />

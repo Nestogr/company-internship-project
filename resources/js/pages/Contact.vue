@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { Head, useForm } from '@inertiajs/vue3';
 import ConsentCheckbox from '@/components/ConsentCheckbox.vue';
 import ContactFields from '@/components/ContactFields.vue';
@@ -29,9 +30,9 @@ function submit(): void {
 </script>
 
 <template>
-    <Head :title="heading" />
+    <Head :title="t(heading)" />
 
-    <GradientHeader :title="heading" :intro="intro" />
+    <GradientHeader :title="t(heading)" :intro="intro ? t(intro) : undefined" />
 
     <div class="mx-auto max-w-3xl p-5">
         <form class="form-panel" @submit.prevent="submit">
@@ -47,15 +48,13 @@ function submit(): void {
                     :error="form.errors.privacy_consent"
                     required
                 >
-                    He sido informado y acepto el tratamiento de mis datos
-                    personales conforme al Reglamento (UE) 2016/679 para atender
-                    mi consulta.*
+                    {{ t('contact.privacy') }}
                 </ConsentCheckbox>
             </div>
             <FormFooter
                 :processing="form.processing"
                 :success="form.wasSuccessful"
-                success-text="Hemos recibido tu mensaje. ¡Gracias!"
+                :success-text="t('contact.success')"
             />
         </form>
     </div>

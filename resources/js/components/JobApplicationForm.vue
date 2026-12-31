@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { useForm } from '@inertiajs/vue3';
 import { ref, useTemplateRef } from 'vue';
 import ConsentCheckbox from '@/components/ConsentCheckbox.vue';
@@ -32,7 +33,7 @@ function selectFile(event: Event): void {
 
     if (isTooLarge) {
         input.value = '';
-        form.setError('attachment', 'El archivo no puede superar los 5 MB.');
+        form.setError('attachment', t('application.too_large'));
     }
 }
 
@@ -57,7 +58,7 @@ function submit(): void {
                 type="button"
                 class="size-10 rounded-full bg-black/50 text-white"
                 :aria-expanded="isOpen"
-                aria-label="Mostrar formulario"
+                :aria-label="t('application.show_form')"
                 @click="isOpen = !isOpen"
             >
                 <span aria-hidden="true">{{ isOpen ? '↑' : '↓' }}</span>
@@ -77,7 +78,7 @@ function submit(): void {
                 />
                 <FormField
                     id="attachment"
-                    label="Adjuntar archivo (PDF o Word, máximo 5 MB)"
+                    :label="t('application.attachment')"
                     :error="form.errors.attachment"
                 >
                     <input
@@ -95,20 +96,18 @@ function submit(): void {
                         :error="form.errors.privacy_consent"
                         required
                     >
-                        He sido informado y acepto el tratamiento de mis datos
-                        personales conforme al Reglamento (UE) 2016/679 para
-                        gestionar mi candidatura.*
+                        {{ t('application.privacy') }}
                     </ConsentCheckbox>
                 </div>
                 <div class="mt-4">
                     <ConsentCheckbox v-model="form.marketing_consent">
-                        Quiero recibir comunicaciones comerciales (opcional).
+                        {{ t('application.marketing') }}
                     </ConsentCheckbox>
                 </div>
                 <FormFooter
                     :processing="form.processing"
                     :success="form.wasSuccessful"
-                    success-text="Hemos recibido tu candidatura. ¡Gracias!"
+                    :success-text="t('application.success')"
                 />
             </form>
         </div>

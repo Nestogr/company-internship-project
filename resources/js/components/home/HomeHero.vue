@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { usePage } from '@inertiajs/vue3';
 
 const page = usePage();
@@ -17,7 +18,7 @@ const page = usePage();
         <h1
             class="my-10 font-serif text-headline-lg md:text-display-lg md:font-bold"
         >
-            Ideas que toman forma
+            {{ t('home.headline') }}
         </h1>
     </header>
 </template>

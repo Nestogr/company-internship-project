@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { Head, useRemember } from '@inertiajs/vue3';
 import { computed, reactive } from 'vue';
 import ProjectCard from '@/components/ProjectCard.vue';
@@ -15,10 +16,10 @@ const view = useRemember(reactive({ filter: 'all' }), 'projects-filter') as {
 };
 
 const options = computed(() => [
-    { value: 'all', label: 'Todos' },
+    { value: 'all', label: t('projects.all') },
     ...props.services.map((service) => ({
         value: service.slug,
-        label: service.name,
+        label: t(service.name),
     })),
 ]);
 
@@ -32,20 +33,19 @@ const visibleProjects = computed(() =>
 </script>
 
 <template>
-    <Head title="Proyectos" />
+    <Head :title="t('nav.projects')" />
 
     <div class="lg:mx-10 xl:mx-20 2xl:mx-40">
         <header class="mt-20 px-6">
-            <h1 class="mb-1 page-title lg:mb-10">Proyectos</h1>
+            <h1 class="mb-1 page-title lg:mb-10">{{ t('nav.projects') }}</h1>
             <p class="font-bold lg:w-2/3 lg:text-title-lg lg:font-normal">
-                Partimos de lo que necesita cada cliente y trabajamos en ciclos
-                cortos para mejorar la solución hasta que encaja.
+                {{ t('projects.intro') }}
             </p>
         </header>
 
         <div class="mt-10 px-6 lg:hidden">
             <label class="sr-only" for="project-filter">
-                Filtrar por servicio
+                {{ t('projects.filter') }}
             </label>
             <select
                 id="project-filter"
@@ -98,7 +98,7 @@ const visibleProjects = computed(() =>
                 v-if="visibleProjects.length === 0"
                 class="mx-auto my-16 max-w-3xl px-6 text-center font-medium lg:text-title-lg"
             >
-                Todavía no hay proyectos publicados en esta categoría.
+                {{ t('projects.empty') }}
             </p>
         </div>
     </Transition>

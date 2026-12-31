@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import ServiceIcon from '@/components/ServiceIcon.vue';
 import { Head } from '@inertiajs/vue3';
 import { computed } from 'vue';
@@ -41,7 +42,7 @@ const images = computed(() => {
                 <img
                     class="mx-auto"
                     :src="images.tablet"
-                    :alt="`${project.client} en una tableta`"
+                    :alt="t('projects.on_tablet', { client: project.client })"
                 />
             </div>
         </div>
@@ -50,7 +51,7 @@ const images = computed(() => {
             <div class="hidden md:block md:w-1/2 xl:w-full">
                 <img
                     :src="images.desktop"
-                    :alt="`${project.client} en el ordenador`"
+                    :alt="t('projects.on_desktop', { client: project.client })"
                 />
             </div>
             <div class="md:my-auto md:w-2/3">
@@ -64,7 +65,7 @@ const images = computed(() => {
                 <img
                     class="mx-auto mt-10 hidden md:block md:w-1/4 xl:mt-32 xl:w-1/2"
                     :src="images.mobile"
-                    :alt="`${project.client} en el móvil`"
+                    :alt="t('projects.on_mobile', { client: project.client })"
                 />
             </div>
         </div>
@@ -96,7 +97,7 @@ const images = computed(() => {
             <h2
                 class="mb-3 self-center text-center text-headline-md font-bold md:mb-0 md:w-1/2 xl:text-display-md"
             >
-                Servicios implicados en el desarrollo de este proyecto.
+                {{ t('projects.involved') }}
             </h2>
             <ul class="space-y-4 self-center md:w-1/2">
                 <li
@@ -113,7 +114,7 @@ const images = computed(() => {
                     <span
                         class="text-title-lg font-bold text-black xl:text-headline-md"
                     >
-                        {{ item.name }}
+                        {{ t(item.name) }}
                     </span>
                 </li>
             </ul>

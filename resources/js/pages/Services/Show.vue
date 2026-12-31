@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import ServiceIcon from '@/components/ServiceIcon.vue';
 import { Head } from '@inertiajs/vue3';
 import { computed } from 'vue';
@@ -20,17 +21,17 @@ const cards = computed(() =>
 </script>
 
 <template>
-    <Head :title="service.name" />
+    <Head :title="t(service.name)" />
 
     <header class="mt-24 mb-10 flex flex-col items-center lg:flex-row">
         <div class="mx-auto px-1 text-center lg:text-left">
             <h1
                 class="mb-3 text-headline-lg font-bold lg:text-display-md xl:text-display-lg"
             >
-                {{ service.name }}
+                {{ t(service.name) }}
             </h1>
             <p class="mt-3 text-title-lg font-bold">
-                {{ service.tagline }}
+                {{ t(service.tagline) }}
             </p>
         </div>
         <div class="mt-5 lg:w-1/3">

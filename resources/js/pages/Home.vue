@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { Head, Link } from '@inertiajs/vue3';
 import { project as contactProject } from '@/routes/contact';
 import FeaturedProjects from '@/components/home/FeaturedProjects.vue';
@@ -16,7 +17,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Inicio" />
+    <Head :title="t('home.title')" />
 
     <HomeHero />
     <ServicesShowcase :services="services" />
@@ -32,8 +33,10 @@ defineProps<{
         class="mt-16 flex flex-col items-center px-5 text-center md:px-28 lg:mt-24 xl:mx-40 xl:px-40"
     >
         <h2 class="mb-6 section-title lg:mb-12">
-            Cuéntanos tu idea y nosotros la haremos realidad
+            {{ t('home.cta') }}
         </h2>
-        <Link :href="contactProject()" class="btn-outline"> Escríbenos </Link>
+        <Link :href="contactProject()" class="btn-outline">
+            {{ t('home.write') }}
+        </Link>
     </section>
 </template>

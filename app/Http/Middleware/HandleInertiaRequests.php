@@ -16,6 +16,10 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'locale' => app()->getLocale(),
+            'locales' => config()->array('site.locales'),
+            'translations' => Inertia::once(fn () => app('translator')->getLoader()->load(app()->getLocale(), '*', '*'))
+                ->as('translations.'.app()->getLocale()),
             'serviceLinks' => Inertia::once(fn () => collect(config()->array('catalog.services'))
                 ->map(fn (array $service): array => [
                     'slug' => $service['slug'],

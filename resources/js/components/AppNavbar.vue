@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import {
     Bars3Icon,
     MinusIcon,
@@ -8,6 +9,7 @@ import {
 import { Link, usePage } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
 import { about, careers, contact, home } from '@/routes';
+import { update as updateLocale } from '@/routes/locale';
 import { index as projectsIndex } from '@/routes/projects';
 import { show as showService } from '@/routes/services';
 
@@ -36,27 +38,43 @@ const linkClasses =
 <template>
     <nav
         class="pointer-events-none fixed top-0 z-40 flex w-full flex-wrap items-center justify-between p-5 *:pointer-events-auto lg:pointer-events-auto lg:static"
-        aria-label="Principal"
+        :aria-label="t('nav.label')"
     >
         <Link :href="home()">
             <img
                 class="size-10 md:mt-8 md:ml-12 md:size-12"
                 src="/images/brand/mark.svg"
-                :alt="`${page.props.name}, ir al inicio`"
+                :alt="t('nav.home', { name: page.props.name })"
             />
         </Link>
 
         <div class="flex items-center">
-            <span
-                class="mr-8 h-5 w-10 rounded-sm bg-white text-center leading-5 font-bold text-blue-600"
+            <div
+                class="mr-8 flex gap-1"
+                role="group"
+                :aria-label="t('nav.language')"
             >
-                ES
-            </span>
+                <a
+                    v-for="language in page.props.locales"
+                    :key="language"
+                    :href="updateLocale(language).url"
+                    :lang="language"
+                    :aria-current="page.props.locale === language"
+                    class="h-5 w-10 rounded-sm text-center leading-5 font-bold uppercase"
+                    :class="
+                        page.props.locale === language
+                            ? 'bg-white text-blue-600'
+                            : 'bg-black/50 text-white'
+                    "
+                >
+                    {{ language }}
+                </a>
+            </div>
             <button
                 type="button"
                 class="rounded-md bg-white/80 p-1"
                 :aria-expanded="isMenuOpen"
-                aria-label="Menú"
+                :aria-label="t('nav.menu')"
                 @click="isMenuOpen = !isMenuOpen"
             >
                 <component
@@ -80,7 +98,7 @@ const linkClasses =
                         :aria-expanded="isServicesOpen"
                         @click="isServicesOpen = !isServicesOpen"
                     >
-                        Servicios
+                        {{ t('nav.services') }}
                         <component
                             :is="isServicesOpen ? MinusIcon : PlusIcon"
                             class="size-5"
@@ -97,22 +115,22 @@ const linkClasses =
                                     :href="showService(service.slug)"
                                     class="mt-3 block rounded-xl bg-gray-200 px-5 py-1 hover:bg-blue-200"
                                 >
-                                    {{ service.name }}
+                                    {{ t(service.name) }}
                                 </Link>
                             </li>
                         </ul>
                     </Transition>
                     <Link :href="about()" :class="linkClasses">
-                        Quiénes somos
+                        {{ t('nav.about') }}
                     </Link>
                     <Link :href="careers()" :class="linkClasses">
-                        Trabaja con nosotros
+                        {{ t('nav.careers') }}
                     </Link>
                     <Link :href="projectsIndex()" :class="linkClasses">
-                        Proyectos
+                        {{ t('nav.projects') }}
                     </Link>
                     <Link :href="contact()" :class="linkClasses">
-                        Contacto
+                        {{ t('nav.contact') }}
                     </Link>
                 </div>
             </Transition>

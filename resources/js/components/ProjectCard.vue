@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import ServiceIcon from '@/components/ServiceIcon.vue';
 import { Link } from '@inertiajs/vue3';
 import { show } from '@/routes/projects';
@@ -13,7 +14,7 @@ defineProps<{ project: ProjectSummary }>();
             <img
                 class="w-full md:rounded-3xl"
                 :src="`/images/projects/${project.slug}/cover.svg`"
-                :alt="`Portada del proyecto ${project.client}`"
+                :alt="t('projects.cover', { client: project.client })"
             />
         </Link>
         <div class="my-2.5 flex items-center justify-end gap-2">
@@ -28,7 +29,7 @@ defineProps<{ project: ProjectSummary }>();
                 class="size-12"
                 :service="item.service"
                 :item="item.key"
-                :label="item.name"
+                :label="t(item.name)"
             />
         </div>
         <h2 class="text-title-lg font-bold lg:mb-4 lg:text-headline-md">

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ app()->getLocale() }}">
 <body>
-    <h1>Nueva candidatura</h1>
+    <h1>{{ __('mail.application.title') }}</h1>
     @include('mail.partials.sender', ['name' => $application['name'], 'email' => $application['email']])
-    <p><strong>Acepta comunicaciones comerciales:</strong> {{ ($application['marketing_consent'] ?? false) ? 'Sí' : 'No' }}</p>
+    <p><strong>{{ __('mail.application.marketing') }}</strong> {{ ($application['marketing_consent'] ?? false) ? __('mail.yes') : __('mail.no') }}</p>
     <p style="white-space: pre-line">{{ $application['message'] }}</p>
 </body>
 </html>

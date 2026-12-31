@@ -2,7 +2,7 @@
 
 The corporate website I worked on during my internship in 2021, rebuilt from scratch on a current stack.
 
-The brand (Laravue Studio) is fictional, the team, clients, projects and products are lorem ipsum, and every image is a placeholder. The interface is in Spanish.
+The brand (Laravue Studio) is fictional, the team, clients, projects and products are lorem ipsum, and every image is a placeholder. The interface is available in Spanish and English; the texts are in `lang/es.json` and `lang/en.json`.
 
 ## Stack
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { useIntersectionObserver } from '@vueuse/core';
 import { ref, useTemplateRef } from 'vue';
 import ServiceIcon from '@/components/ServiceIcon.vue';
@@ -51,7 +52,7 @@ useIntersectionObserver(section, ([entry]) => {
             <h2
                 class="mt-12 mb-5 justify-self-center rounded-3xl bg-neutral-200/40 px-8 py-2 text-center section-title text-black backdrop-blur-2xl md:col-span-2 lg:mb-8"
             >
-                Servicios
+                {{ t('nav.services') }}
             </h2>
             <article
                 v-for="service in services"
@@ -63,14 +64,14 @@ useIntersectionObserver(section, ([entry]) => {
                     :service="service.slug"
                 />
                 <h3 class="text-title-lg font-bold lg:text-headline-md">
-                    {{ service.name }}
+                    {{ t(service.name) }}
                 </h3>
                 <ul class="mt-2.5">
                     <li
                         v-for="highlight in service.highlights"
                         :key="highlight"
                     >
-                        {{ highlight }}
+                        {{ t(highlight) }}
                     </li>
                 </ul>
             </article>

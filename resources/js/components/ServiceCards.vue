@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { ArrowRightIcon, MinusIcon, PlusIcon } from '@heroicons/vue/24/outline';
 import CollapsePanel from '@/components/CollapsePanel.vue';
 import ServiceIcon from '@/components/ServiceIcon.vue';
@@ -45,12 +46,12 @@ function toggle(key: string): void {
                         :href="card.href"
                         class="text-base text-black underline"
                     >
-                        Explorar
+                        {{ t('services.explore') }}
                         <ArrowRightIcon
                             class="inline size-5"
                             aria-hidden="true"
                         />
-                        <span class="sr-only">{{ card.name }}</span>
+                        <span class="sr-only">{{ t(card.name) }}</span>
                     </Link>
                 </div>
             </div>
@@ -65,13 +66,13 @@ function toggle(key: string): void {
                             : 'text-headline-md'
                     "
                 >
-                    {{ card.name }}
+                    {{ t(card.name) }}
                 </h2>
                 <CollapsePanel :open="expandedKey !== card.key">
-                    <p class="lg:text-title-lg">{{ card.tagline }}</p>
+                    <p class="lg:text-title-lg">{{ t(card.tagline) }}</p>
                 </CollapsePanel>
                 <CollapsePanel :open="expandedKey === card.key">
-                    <p>{{ card.description }}</p>
+                    <p>{{ t(card.description) }}</p>
                 </CollapsePanel>
                 <button
                     type="button"
@@ -91,7 +92,11 @@ function toggle(key: string): void {
                             class="size-5"
                         />
                     </span>
-                    {{ expandedKey === card.key ? 'Menos' : 'Más' }}
+                    {{
+                        expandedKey === card.key
+                            ? t('services.less')
+                            : t('services.more')
+                    }}
                 </button>
             </div>
         </article>

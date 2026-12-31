@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import { PlusIcon, XMarkIcon } from '@heroicons/vue/24/outline';
 import { Link, usePage } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { project as contactProject } from '@/routes/contact';
 import { about, careers, contact } from '@/routes';
 import { index as servicesIndex } from '@/routes/services';
@@ -11,34 +12,34 @@ type FooterLink = { label: string; href?: string };
 const page = usePage();
 const openSection = ref<string | null>(null);
 
-const sections: { title: string; links: FooterLink[] }[] = [
+const sections = computed<{ title: string; links: FooterLink[] }[]>(() => [
     {
-        title: 'Compañía',
+        title: t('footer.company'),
         links: [
-            { label: 'Sobre nosotros', href: about().url },
-            { label: 'Contacto', href: contact().url },
+            { label: t('footer.about'), href: about().url },
+            { label: t('nav.contact'), href: contact().url },
         ],
     },
     {
-        title: 'Información legal',
+        title: t('footer.legal'),
         links: [
-            { label: 'Política de privacidad' },
-            { label: 'Política de cookies' },
-            { label: 'Aviso legal' },
+            { label: t('footer.privacy') },
+            { label: t('footer.cookies') },
+            { label: t('footer.notice') },
         ],
     },
     {
-        title: 'Visitantes',
+        title: t('footer.visitors'),
         links: [
-            { label: 'Nuestros servicios', href: servicesIndex().url },
+            { label: t('footer.services'), href: servicesIndex().url },
             {
-                label: 'Presupuesto personalizado',
+                label: t('footer.quote'),
                 href: contactProject().url,
             },
-            { label: 'Trabaja con nosotros', href: careers().url },
+            { label: t('nav.careers'), href: careers().url },
         ],
     },
-];
+]);
 
 function toggle(title: string): void {
     openSection.value = openSection.value === title ? null : title;
@@ -86,7 +87,7 @@ function toggle(title: string): void {
             <div
                 class="mt-6 flex items-center justify-between lg:mt-0 lg:block"
             >
-                <h2 class="font-bold lg:mb-5">Síguenos en</h2>
+                <h2 class="font-bold lg:mb-5">{{ t('footer.follow') }}</h2>
                 <div class="flex gap-3">
                     <img src="/images/footer/facebook.svg" alt="Facebook" />
                     <img src="/images/footer/twitter.svg" alt="Twitter" />
@@ -95,7 +96,7 @@ function toggle(title: string): void {
             </div>
         </div>
         <p class="mt-7 text-xs lg:hidden">
-            {{ page.props.name }} © 2021. Todos los derechos reservados
+            {{ page.props.name }} © 2021. {{ t('footer.rights') }}
         </p>
     </footer>
 </template>

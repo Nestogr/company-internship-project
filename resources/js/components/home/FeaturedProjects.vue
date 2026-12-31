@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translate';
 import ServiceIcon from '@/components/ServiceIcon.vue';
 import { Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
@@ -27,7 +28,7 @@ const involved = computed(
 <template>
     <section ref="slider" class="mt-16 lg:mt-24">
         <h2 class="mb-5 text-center section-title lg:mb-12">
-            Nuestros proyectos
+            {{ t('home.projects') }}
         </h2>
         <div class="px-5">
             <div
@@ -39,7 +40,9 @@ const involved = computed(
                             :key="project.slug"
                             class="absolute inset-0 size-full object-cover md:rounded-3xl"
                             :src="`/images/projects/${project.slug}/cover.svg`"
-                            :alt="`Portada del proyecto ${project.client}`"
+                            :alt="
+                                t('projects.cover', { client: project.client })
+                            "
                         />
                     </Transition>
                     <div
@@ -67,7 +70,7 @@ const involved = computed(
                                 :href="show(project.slug)"
                                 class="block text-right font-bold underline"
                             >
-                                Saber más
+                                {{ t('projects.read_more') }}
                             </Link>
                         </div>
                     </Transition>
@@ -85,7 +88,7 @@ const involved = computed(
                                 :service="service.slug"
                                 :label="
                                     involved.has(service.slug)
-                                        ? service.name
+                                        ? t(service.name)
                                         : ''
                                 "
                             />
