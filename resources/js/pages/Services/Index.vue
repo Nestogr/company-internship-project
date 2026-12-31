@@ -25,8 +25,8 @@ const cards = computed(() =>
     <Head title="Servicios" />
 
     <header class="container mx-auto mt-14 mb-24 p-6">
-        <h1 class="mb-5 text-3xl font-bold lg:text-7xl">Servicios</h1>
-        <p class="font-bold lg:text-2xl">
+        <h1 class="mb-5 page-title">Servicios</h1>
+        <p class="font-bold lg:text-title-lg">
             Reunimos en un mismo equipo desarrollo de software a medida,
             contenidos digitales, diseño gráfico y comunicación.
         </p>

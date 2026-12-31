@@ -15,7 +15,7 @@ const throttleError = computed(() => page.props.errors.throttle);
         <p>*Campos obligatorios</p>
         <button
             type="submit"
-            class="w-full rounded-full bg-gray-300/60 py-3 lg:w-2/6 lg:py-5 lg:text-2xl"
+            class="w-full rounded-full bg-white py-3 font-medium text-black lg:w-2/6 lg:py-5"
             :disabled="processing"
         >
             {{ processing ? 'Enviando…' : 'Enviar' }}

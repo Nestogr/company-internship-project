@@ -27,7 +27,6 @@ import type { Component } from 'vue';
 
 type ServiceTheme = {
     background: string;
-    text: string;
     overlay: string;
     gradient: string;
 };
@@ -35,37 +34,31 @@ type ServiceTheme = {
 const themes: Record<string, ServiceTheme> = {
     'software-development': {
         background: 'bg-yellow-400',
-        text: 'text-yellow-500',
         overlay: 'bg-yellow-400/65',
         gradient: 'from-yellow-300 to-yellow-500',
     },
     'graphic-design': {
         background: 'bg-blue-400',
-        text: 'text-blue-500',
-        overlay: 'bg-sky-500/65',
+        overlay: 'bg-blue-400/65',
         gradient: 'from-indigo-500 to-blue-500',
     },
     'sports-technology': {
         background: 'bg-indigo-500',
-        text: 'text-indigo-500',
         overlay: 'bg-indigo-500/65',
         gradient: 'from-red-500 to-yellow-400',
     },
     'audiovisual-production': {
         background: 'bg-pink-600',
-        text: 'text-pink-600',
         overlay: 'bg-pink-600/65',
         gradient: 'from-indigo-500 to-red-500',
     },
     'social-media': {
         background: 'bg-orange-500',
-        text: 'text-orange-500',
         overlay: 'bg-orange-500/65',
         gradient: 'from-green-500 to-blue-500',
     },
     consulting: {
         background: 'bg-lime-500',
-        text: 'text-lime-600',
         overlay: 'bg-lime-500/65',
         gradient: 'from-yellow-400 to-lime-400',
     },

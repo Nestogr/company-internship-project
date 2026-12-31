@@ -48,7 +48,7 @@ const linkClasses =
 
         <div class="flex items-center">
             <span
-                class="mr-8 h-5 w-10 rounded-sm bg-white text-center leading-5 font-bold text-blue-400"
+                class="mr-8 h-5 w-10 rounded-sm bg-white text-center leading-5 font-bold text-blue-600"
             >
                 ES
             </span>
@@ -72,7 +72,7 @@ const linkClasses =
                 <div
                     v-if="isMenuOpen"
                     @click="closeOnLinkClick"
-                    class="absolute right-0 z-10 mt-2 max-h-[calc(100dvh-7rem)] w-3/4 overflow-y-auto rounded-3xl bg-gray-400/30 p-5 text-lg text-black backdrop-blur-lg sm:w-2/4 lg:w-1/4"
+                    class="absolute right-0 z-10 mt-2 max-h-[calc(100dvh-7rem)] w-3/4 overflow-y-auto rounded-3xl bg-gray-400/30 p-5 text-base text-black backdrop-blur-lg sm:w-2/4 lg:w-1/4"
                 >
                     <button
                         type="button"

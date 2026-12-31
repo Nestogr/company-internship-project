@@ -17,7 +17,9 @@ defineProps<{ project: ProjectSummary }>();
             />
         </Link>
         <div class="my-2.5 flex items-center justify-end gap-2">
-            <p class="mr-auto hidden font-medium md:block lg:my-4 lg:text-3xl">
+            <p
+                class="mr-auto hidden font-medium md:block lg:my-4 lg:text-title-lg"
+            >
                 {{ project.client }}
             </p>
             <ServiceIcon
@@ -29,10 +31,10 @@ defineProps<{ project: ProjectSummary }>();
                 :label="item.name"
             />
         </div>
-        <h2 class="text-lg font-bold lg:mb-4 lg:text-6xl">
+        <h2 class="text-title-lg font-bold lg:mb-4 lg:text-headline-md">
             <Link :href="show(project.slug)">{{ project.headline }}</Link>
         </h2>
         <p class="my-2.5 font-medium md:hidden">{{ project.client }}</p>
-        <p class="lg:mb-10 lg:text-xl">{{ project.summary }}</p>
+        <p class="lg:mb-10">{{ project.summary }}</p>
     </article>
 </template>

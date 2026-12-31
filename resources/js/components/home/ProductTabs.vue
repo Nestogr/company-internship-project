@@ -17,7 +17,7 @@ const selected = computed(() => props.products[selectedIndex.value]);
                 <!-- Four columns keep the title centred on the page, with the product next to it. -->
                 <div
                     :key="selected.key"
-                    class="relative bg-linear-to-r p-5 text-white lg:grid lg:h-96 lg:grid-cols-4 lg:items-center lg:gap-6"
+                    class="relative bg-linear-to-r p-5 text-black lg:grid lg:h-96 lg:grid-cols-4 lg:items-center lg:gap-6"
                     :class="serviceTheme(selected.service).gradient"
                 >
                     <img
@@ -26,7 +26,7 @@ const selected = computed(() => props.products[selectedIndex.value]);
                         class="mx-auto mb-4 h-72 lg:mr-0 lg:mb-0 lg:h-80 lg:-translate-y-12 lg:justify-self-end xl:h-96"
                     />
                     <h2
-                        class="text-center text-2xl font-bold lg:col-span-2 lg:text-left lg:text-5xl xl:text-6xl 2xl:text-7xl"
+                        class="text-center section-title lg:col-span-2 lg:text-left"
                     >
                         {{ selected.title }}
                     </h2>
@@ -38,12 +38,11 @@ const selected = computed(() => props.products[selectedIndex.value]);
                 v-for="(product, position) in products"
                 :key="product.key"
                 type="button"
-                class="overflow-hidden rounded-3xl bg-linear-to-r p-9 text-2xl font-bold text-white transition duration-500 2xl:text-5xl"
+                class="overflow-hidden rounded-3xl bg-linear-to-r p-9 text-title-lg font-bold text-black transition duration-500 2xl:text-headline-md"
                 :class="[
                     serviceTheme(product.service).gradient,
-                    position === selectedIndex
-                        ? '-translate-y-1/4 opacity-100'
-                        : 'opacity-40',
+                    position === selectedIndex &&
+                        '-translate-y-1/4 ring-4 ring-black ring-offset-2',
                 ]"
                 :aria-pressed="position === selectedIndex"
                 @click="selectedIndex = position"

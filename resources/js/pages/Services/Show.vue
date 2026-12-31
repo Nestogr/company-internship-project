@@ -24,13 +24,12 @@ const cards = computed(() =>
 
     <header class="mt-24 mb-10 flex flex-col items-center lg:flex-row">
         <div class="mx-auto px-1 text-center lg:text-left">
-            <h1 class="mb-3 text-3xl font-bold lg:text-5xl xl:text-7xl">
+            <h1
+                class="mb-3 text-headline-lg font-bold lg:text-display-md xl:text-display-lg"
+            >
                 {{ service.name }}
             </h1>
-            <p
-                class="mt-3 text-xl font-bold lg:text-3xl xl:text-5xl"
-                :class="theme.text"
-            >
+            <p class="mt-3 text-title-lg font-bold">
                 {{ service.tagline }}
             </p>
         </div>

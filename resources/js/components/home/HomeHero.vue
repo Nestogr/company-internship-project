@@ -11,10 +11,12 @@ const page = usePage();
             src="/images/brand/mark.svg"
             alt=""
         />
-        <p class="mt-6 text-lg font-bold text-gray-400 uppercase md:text-2xl">
+        <p class="mt-6 font-bold text-gray-600 uppercase md:text-title-lg">
             {{ page.props.name }}
         </p>
-        <h1 class="my-10 font-serif text-3xl md:text-7xl md:font-bold">
+        <h1
+            class="my-10 font-serif text-headline-lg md:text-display-lg md:font-bold"
+        >
             Ideas que toman forma
         </h1>
     </header>

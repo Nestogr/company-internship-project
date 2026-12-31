@@ -32,10 +32,10 @@ defineOptions({
         <CollapsePanel :open="selected !== null">
             <Transition name="rise" mode="out-in">
                 <div v-if="selected" :key="selected.title" class="py-10">
-                    <h2 class="mb-3 text-xl font-bold lg:text-5xl">
+                    <h2 class="mb-3 section-title">
                         {{ selected.title }}
                     </h2>
-                    <p class="lg:text-2xl">{{ selected.description }}</p>
+                    <p class="lg:text-title-lg">{{ selected.description }}</p>
                 </div>
             </Transition>
         </CollapsePanel>
@@ -50,18 +50,14 @@ defineOptions({
                 class="flex w-full gap-4 rounded-xl px-5 py-2.5 text-left transition duration-300 motion-reduce:transition-none"
                 :class="[
                     selected?.title === vacancy.title
-                        ? 'bg-gray-400'
-                        : 'bg-gray-400/70 hover:bg-gray-400',
-                    {
-                        'opacity-40':
-                            selected && selected.title !== vacancy.title,
-                    },
+                        ? 'bg-black/60 ring-2 ring-white'
+                        : 'bg-black/40 hover:bg-black/50',
                 ]"
                 :aria-pressed="selected?.title === vacancy.title"
                 @click="selected = vacancy"
             >
                 <ServiceIcon class="size-10" :service="vacancy.service" />
-                <span class="self-center text-lg text-white">
+                <span class="self-center text-white">
                     {{ vacancy.title }}
                 </span>
             </button>

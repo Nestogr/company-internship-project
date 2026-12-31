@@ -10,10 +10,8 @@ defineProps<{ team: TeamMember[] }>();
     <Head title="Quiénes somos" />
 
     <header class="container mx-auto mt-14 mb-24 p-6">
-        <h1 class="mb-5 text-3xl font-bold md:mt-6 lg:text-7xl">
-            Quiénes somos
-        </h1>
-        <p class="font-bold lg:pr-10 lg:text-2xl">
+        <h1 class="mb-5 page-title md:mt-6">Quiénes somos</h1>
+        <p class="font-bold lg:pr-10 lg:text-title-lg">
             Somos un equipo multidisciplinar y especializado, capaz de asumir
             proyectos con distintos niveles de complejidad técnica.
         </p>
@@ -34,19 +32,21 @@ defineProps<{ team: TeamMember[] }>();
                     class="aspect-14/15 w-full rounded-3xl object-cover"
                 />
                 <div
-                    class="absolute bottom-0 w-full rounded-b-3xl bg-gray-500/95 px-3 py-2 text-white"
+                    class="absolute bottom-0 w-full rounded-b-3xl bg-gray-600/95 px-3 py-2 text-white"
                 >
-                    <h2 class="text-lg font-bold">{{ member.name }}</h2>
+                    <h2 class="text-title-lg font-bold">{{ member.name }}</h2>
                     <p class="text-sm">{{ member.role }}</p>
                 </div>
             </li>
             <li
                 class="flex flex-col items-center justify-center px-5 text-center"
             >
-                <h2 class="mb-2 text-3xl font-bold lg:text-xl xl:text-3xl">
+                <h2
+                    class="mb-2 text-headline-md font-bold lg:max-xl:text-title-lg"
+                >
                     ¿Quieres trabajar con nosotros?
                 </h2>
-                <p class="text-xl lg:text-lg xl:text-xl">
+                <p class="xl:text-title-lg">
                     Comprueba si tenemos vacantes libres
                 </p>
                 <Link :href="careers()" class="mt-6 btn-outline">

@@ -31,11 +31,9 @@ defineProps<{
     <section
         class="mt-16 flex flex-col items-center px-5 text-center md:px-28 lg:mt-24 xl:mx-40 xl:px-40"
     >
-        <h2 class="mb-6 text-3xl font-bold lg:mb-12 lg:text-8xl">
+        <h2 class="mb-6 section-title lg:mb-12">
             Cuéntanos tu idea y nosotros la haremos realidad
         </h2>
-        <Link :href="contactProject()" class="btn-outline md:text-2xl">
-            Escríbenos
-        </Link>
+        <Link :href="contactProject()" class="btn-outline"> Escríbenos </Link>
     </section>
 </template>

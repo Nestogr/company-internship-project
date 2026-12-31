@@ -49,23 +49,23 @@ useIntersectionObserver(section, ([entry]) => {
             class="mx-12 grid max-w-240 flex-1 grid-cols-1 content-start md:grid-cols-2 md:gap-x-2 lg:my-20"
         >
             <h2
-                class="mt-12 mb-5 text-center text-3xl font-bold text-white md:col-span-2 lg:mb-8 lg:text-6xl"
+                class="mt-12 mb-5 justify-self-center rounded-3xl bg-neutral-200/40 px-8 py-2 text-center section-title text-black backdrop-blur-2xl md:col-span-2 lg:mb-8"
             >
                 Servicios
             </h2>
             <article
                 v-for="service in services"
                 :key="service.slug"
-                class="mb-5 rounded-3xl bg-neutral-200/40 p-5 text-center text-white backdrop-blur-2xl backdrop-saturate-200 text-shadow-sm md:text-left lg:p-10"
+                class="mb-5 rounded-3xl bg-neutral-200/40 p-5 text-center text-black backdrop-blur-2xl backdrop-saturate-200 md:text-left lg:p-10"
             >
                 <ServiceIcon
                     class="mx-auto my-5 size-13 md:mx-0"
                     :service="service.slug"
                 />
-                <h3 class="text-xl font-bold lg:text-3xl">
+                <h3 class="text-title-lg font-bold lg:text-headline-md">
                     {{ service.name }}
                 </h3>
-                <ul class="mt-2.5 lg:text-xl">
+                <ul class="mt-2.5">
                     <li
                         v-for="highlight in service.highlights"
                         :key="highlight"

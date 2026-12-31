@@ -43,7 +43,7 @@ function toggle(key: string): void {
                     <Link
                         v-if="card.href"
                         :href="card.href"
-                        class="text-xl text-white underline"
+                        class="text-base text-black underline"
                     >
                         Explorar
                         <ArrowRightIcon
@@ -58,25 +58,29 @@ function toggle(key: string): void {
                 class="rounded-b-3xl bg-black/60 px-6 py-8 text-white md:w-1/2 md:rounded-l-3xl md:rounded-br-none"
             >
                 <h2
-                    class="mb-5 font-medium transition-all duration-500 motion-reduce:transition-none lg:text-5xl"
-                    :class="expandedKey === card.key ? 'text-xl' : 'text-3xl'"
+                    class="mb-5 font-medium transition-all duration-500 motion-reduce:transition-none lg:text-headline-md"
+                    :class="
+                        expandedKey === card.key
+                            ? 'text-title-lg'
+                            : 'text-headline-md'
+                    "
                 >
                     {{ card.name }}
                 </h2>
                 <CollapsePanel :open="expandedKey !== card.key">
-                    <p class="text-lg lg:text-3xl">{{ card.tagline }}</p>
+                    <p class="lg:text-title-lg">{{ card.tagline }}</p>
                 </CollapsePanel>
                 <CollapsePanel :open="expandedKey === card.key">
-                    <p class="text-xs lg:text-xl">{{ card.description }}</p>
+                    <p>{{ card.description }}</p>
                 </CollapsePanel>
                 <button
                     type="button"
-                    class="mt-32 flex items-center gap-3 text-lg text-gray-300"
+                    class="mt-32 flex items-center gap-3 text-gray-300"
                     :aria-expanded="expandedKey === card.key"
                     @click="toggle(card.key)"
                 >
                     <span
-                        class="flex size-8 items-center justify-center rounded-full text-2xl text-white"
+                        class="flex size-8 items-center justify-center rounded-full text-2xl text-black"
                         :class="card.background"
                         aria-hidden="true"
                     >

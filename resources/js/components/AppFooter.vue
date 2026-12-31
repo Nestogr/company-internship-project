@@ -94,7 +94,7 @@ function toggle(title: string): void {
                 </div>
             </div>
         </div>
-        <p class="mt-7 text-[10px] lg:hidden">
+        <p class="mt-7 text-xs lg:hidden">
             {{ page.props.name }} © 2021. Todos los derechos reservados
         </p>
     </footer>

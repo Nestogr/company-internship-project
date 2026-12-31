@@ -34,10 +34,7 @@ function submit(): void {
     <GradientHeader :title="heading" :intro="intro" />
 
     <div class="mx-auto max-w-3xl p-5">
-        <form
-            class="rounded-3xl bg-gray-400/70 p-5 text-white"
-            @submit.prevent="submit"
-        >
+        <form class="form-panel" @submit.prevent="submit">
             <ContactFields
                 v-model:name="form.name"
                 v-model:email="form.email"

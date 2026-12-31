@@ -36,10 +36,8 @@ const visibleProjects = computed(() =>
 
     <div class="lg:mx-10 xl:mx-20 2xl:mx-40">
         <header class="mt-20 px-6">
-            <h1 class="mb-1 text-3xl font-bold lg:mb-10 lg:text-7xl">
-                Proyectos
-            </h1>
-            <p class="font-bold lg:w-2/3 lg:text-2xl lg:font-normal">
+            <h1 class="mb-1 page-title lg:mb-10">Proyectos</h1>
+            <p class="font-bold lg:w-2/3 lg:text-title-lg lg:font-normal">
                 Partimos de lo que necesita cada cliente y trabajamos en ciclos
                 cortos para mejorar la solución hasta que encaja.
             </p>
@@ -69,7 +67,7 @@ const visibleProjects = computed(() =>
             <template v-for="(option, index) in options" :key="option.value">
                 <button
                     type="button"
-                    class="rounded-full border-2 border-black px-6 py-2 transition-colors duration-300 2xl:text-xl"
+                    class="rounded-full border-2 border-black px-6 py-2 transition-colors duration-300"
                     :class="{
                         'bg-black text-white': view.filter === option.value,
                     }"
@@ -98,7 +96,7 @@ const visibleProjects = computed(() =>
             </div>
             <p
                 v-if="visibleProjects.length === 0"
-                class="mx-auto my-16 max-w-3xl px-6 text-center text-xl font-medium lg:text-2xl"
+                class="mx-auto my-16 max-w-3xl px-6 text-center font-medium lg:text-title-lg"
             >
                 Todavía no hay proyectos publicados en esta categoría.
             </p>

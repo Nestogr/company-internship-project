@@ -26,9 +26,7 @@ const involved = computed(
 
 <template>
     <section ref="slider" class="mt-16 lg:mt-24">
-        <h2
-            class="mb-5 text-center text-xl font-bold md:text-4xl lg:mb-12 lg:text-7xl"
-        >
+        <h2 class="mb-5 text-center section-title lg:mb-12">
             Nuestros proyectos
         </h2>
         <div class="px-5">
@@ -58,16 +56,16 @@ const involved = computed(
                             class="md:flex-1 md:rounded-3xl md:bg-gray-50 md:p-10"
                         >
                             <h3
-                                class="my-2.5 text-xl font-medium md:my-0 lg:text-3xl"
+                                class="my-2.5 text-title-lg font-medium md:my-0 lg:text-headline-md"
                             >
                                 {{ project.headline }}
                             </h3>
-                            <p class="min-h-18 md:my-10 lg:min-h-21 lg:text-xl">
+                            <p class="min-h-18 md:my-10 lg:min-h-21">
                                 {{ project.summary }}
                             </p>
                             <Link
                                 :href="show(project.slug)"
-                                class="block text-right text-lg font-bold underline"
+                                class="block text-right font-bold underline"
                             >
                                 Saber más
                             </Link>

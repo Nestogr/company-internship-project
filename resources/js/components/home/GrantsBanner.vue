@@ -46,13 +46,11 @@ const { index, transitionName, goTo } = useCarousel(
                     class="mx-auto size-32 text-yellow-400 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center lg:size-48"
                     aria-hidden="true"
                 />
-                <h2
-                    class="font-bold text-yellow-400 md:col-start-1 md:row-start-1 md:mt-10 md:text-xl"
-                >
+                <h2 class="font-bold md:col-start-1 md:row-start-1 md:mt-10">
                     {{ slides[index].title }}
                 </h2>
                 <p
-                    class="text-xl font-bold md:col-start-1 md:row-start-2 lg:text-5xl"
+                    class="font-bold md:col-start-1 md:row-start-2 lg:text-title-lg"
                 >
                     {{ slides[index].body }}
                 </p>

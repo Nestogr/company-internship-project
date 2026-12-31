@@ -23,18 +23,18 @@ const images = computed(() => {
 
     <article class="container px-5 md:mx-auto md:px-10">
         <header class="mt-24 md:my-24 xl:mb-48">
-            <h1 class="text-3xl font-bold md:text-5xl xl:text-7xl">
+            <h1
+                class="text-headline-lg font-bold md:text-display-md xl:text-display-lg"
+            >
                 {{ project.client }}
             </h1>
-            <p class="my-3 text-2xl opacity-50 md:mt-8 xl:text-3xl">
+            <p class="my-3 text-title-lg text-black/65 md:mt-8">
                 {{ project.headline }}
             </p>
         </header>
 
         <div class="flex md:gap-12 lg:gap-24 xl:gap-48">
-            <p
-                class="font-bold md:my-auto md:w-1/2 md:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl"
-            >
+            <p class="font-bold md:my-auto md:w-1/2 md:text-title-lg">
                 {{ project.summary }}
             </p>
             <div class="hidden w-2/3 md:block">
@@ -57,7 +57,7 @@ const images = computed(() => {
                 <p
                     v-for="paragraph in project.story"
                     :key="paragraph"
-                    class="mb-6 font-bold text-[#191919]/50 xl:text-2xl"
+                    class="mb-6 font-bold text-black/65 xl:text-title-lg"
                 >
                     {{ paragraph }}
                 </p>
@@ -94,7 +94,7 @@ const images = computed(() => {
             class="mt-20 rounded-3xl md:flex md:gap-12 md:bg-gray-200 md:px-10 md:py-8 lg:gap-24 xl:mt-48 xl:gap-48 xl:px-24 xl:py-16"
         >
             <h2
-                class="mb-3 self-center text-center font-bold md:mb-0 md:w-1/2 md:text-3xl xl:text-5xl"
+                class="mb-3 self-center text-center text-headline-md font-bold md:mb-0 md:w-1/2 xl:text-display-md"
             >
                 Servicios implicados en el desarrollo de este proyecto.
             </h2>
@@ -110,7 +110,9 @@ const images = computed(() => {
                         :service="item.service"
                         :item="item.key"
                     />
-                    <span class="text-lg font-bold text-white xl:text-2xl">
+                    <span
+                        class="text-title-lg font-bold text-black xl:text-headline-md"
+                    >
                         {{ item.name }}
                     </span>
                 </li>

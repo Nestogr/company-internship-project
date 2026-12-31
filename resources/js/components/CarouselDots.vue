@@ -11,7 +11,7 @@ const emit = defineEmits<{ select: [index: number] }>();
             :key="position"
             type="button"
             class="size-5 rounded-full"
-            :class="position - 1 === current ? 'bg-black' : 'bg-gray-300'"
+            :class="position - 1 === current ? 'bg-black' : 'bg-gray-500'"
             :aria-label="`Ir al elemento ${position}`"
             :aria-current="position - 1 === current"
             @click="emit('select', position - 1)"

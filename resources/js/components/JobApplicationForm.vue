@@ -55,7 +55,7 @@ function submit(): void {
         <div class="flex justify-center lg:hidden">
             <button
                 type="button"
-                class="size-10 rounded-full bg-gray-400/80 text-white"
+                class="size-10 rounded-full bg-black/50 text-white"
                 :aria-expanded="isOpen"
                 aria-label="Mostrar formulario"
                 @click="isOpen = !isOpen"
@@ -68,10 +68,7 @@ function submit(): void {
             class="mx-auto mt-5 max-w-3xl p-5 lg:block"
             :class="isOpen ? 'block' : 'hidden'"
         >
-            <form
-                class="rounded-3xl bg-gray-400/70 p-5 text-white"
-                @submit.prevent="submit"
-            >
+            <form class="form-panel" @submit.prevent="submit">
                 <ContactFields
                     v-model:name="form.name"
                     v-model:email="form.email"
@@ -86,7 +83,7 @@ function submit(): void {
                     <input
                         id="attachment"
                         ref="fileInput"
-                        class="w-full rounded-3xl bg-gray-300/60 p-2 file:mr-4 file:rounded-3xl file:border-0 file:bg-gray-500 file:px-4 file:py-2 file:text-white"
+                        class="w-full rounded-3xl bg-gray-200 p-2 text-gray-900 file:mr-4 file:rounded-3xl file:border-0 file:bg-gray-700 file:px-4 file:py-2 file:text-white"
                         type="file"
                         accept=".pdf,.doc,.docx"
                         @change="selectFile"
